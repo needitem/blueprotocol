@@ -1,90 +1,92 @@
-# StarASIA DLL Trainer
+# StarASIA Trainer
 
-Frida 스크립트(main.js)를 C++ DLL로 포팅한 버전
+A feature-rich trainer for StarASIA with ImGui overlay menu.
 
-## 빌드 방법
+> **If you find this project useful, please consider giving it a ⭐ star!**
+> It helps others discover this project and motivates further development.
 
-### 필수 요구사항
-- Visual Studio 2022 (또는 2019)
+---
+
+## Features
+
+### Movement
+- **Speed Multiplier** - Move faster (adjustable 1x-10x)
+- **Jump Multiplier** - Jump higher (adjustable 1x-5x)
+- **Infinite Dodge** - Unlimited dodge rolls
+- **Infinite Stamina** - Never run out of stamina
+
+### Combat
+- **Attack Speed** - Faster attack animations (adjustable 1x-5x)
+- **Skill Speed** - Faster skill animations
+- **Hitbox Modifier** - Expand your attack range or shrink enemy hitboxes
+
+### ESP (Visual Overlays)
+- **Chest ESP** - See treasure chests through walls
+- **Collectible ESP** - Highlight collectible items
+- **Enemy ESP** - Track enemy positions
+- **NPC ESP** - Find NPCs easily
+
+### Automation
+- **Auto Collect** - Automatically pick up nearby items
+- **Auto Fishing** - Fully automated fishing system
+  - Fast Bite - Instant fish bites
+  - Auto QTE - Perfect timing every time
+  - Auto Continue - Continuous fishing
+  - Auto Rod/Bait Replacement - Never stop fishing
+
+---
+
+## Installation
+
+### Download
+Get the latest release from [Releases](https://github.com/needitem/blueprotocol/releases)
+
+### Usage
+1. Launch the game
+2. Run `Injector.exe` as Administrator
+3. Press **INSERT** to toggle the menu
+4. Press **END** to unload
+
+---
+
+## Hotkeys
+
+| Key | Function |
+|-----|----------|
+| INSERT | Toggle Menu |
+| END | Unload DLL |
+| Numpad 1 | Toggle Speed (1x ↔ 2x) |
+| Numpad 2 | Toggle Jump (1x ↔ 1.5x) |
+| Numpad 3 | Toggle Infinite Dodge |
+| Numpad 4 | Toggle Infinite Stamina |
+| Numpad 5 | Toggle Attack Speed (1x ↔ 2x) |
+| Numpad 6 | Toggle Infinite Skills |
+| Numpad 7 | Toggle Hitbox Expand (5x) |
+| Numpad 8 | Speed +0.5x |
+| Numpad 9 | Speed -0.5x |
+
+---
+
+## Building from Source
+
+### Requirements
+- Visual Studio 2022
+- CMake 3.16+
 - Windows SDK
-- MinHook 라이브러리
 
-### MinHook 설치
-
-#### 방법 1: vcpkg 사용 (권장)
+### Build
 ```powershell
-vcpkg install minhook:x64-windows
-```
-
-#### 방법 2: 직접 빌드
-1. https://github.com/TsudaKageyu/minhook 에서 다운로드
-2. Visual Studio로 빌드
-3. `MinHook.x64.lib`를 `dll/lib/` 폴더에 복사
-
-### 빌드
-
-#### CMake 사용
-```powershell
-cd dll
-mkdir build
-cd build
+mkdir build && cd build
 cmake .. -A x64
 cmake --build . --config Release
 ```
 
-#### Visual Studio 사용
-1. Visual Studio에서 `File > New > Project from Existing Code`
-2. `dll/src` 폴더 선택
-3. 프로젝트 타입: DLL
-4. x64 Release로 설정
-5. MinHook.lib 링크 추가
-6. 빌드
+---
 
-## 사용 방법
+## Disclaimer
 
-1. 게임 실행
-2. `Injector.exe` 실행 (또는 `Injector.exe StarASIA.dll`)
-3. 게임에서 핫키 사용
+This project is for educational and research purposes only. Use at your own risk.
 
-## 핫키
+---
 
-| 키 | 기능 |
-|----|------|
-| Numpad 1 | 이동 속도 (1x ↔ 2x) |
-| Numpad 2 | 점프 높이 (1x ↔ 1.5x) |
-| Numpad 3 | 무한 회피 |
-| Numpad 4 | 무한 스태미나 |
-| Numpad 5 | 공격 속도 (1x ↔ 2x) |
-| Numpad 6 | 스킬 게이지 무한 |
-| Numpad 7 | 히트박스 확장 (5x) |
-| Numpad 8 | 속도 +0.5x |
-| Numpad 9 | 속도 -0.5x |
-| END | DLL 언로드 |
-
-## 파일 구조
-
-```
-dll/
-├── src/
-│   ├── dllmain.cpp          # DLL 진입점
-│   ├── offsets.h            # RVA 오프셋
-│   ├── globals.h            # 전역 설정
-│   ├── core/
-│   │   ├── hooks.h/cpp      # MinHook 래퍼
-│   ├── features/
-│   │   ├── movement.h/cpp   # 이동 + 점프
-│   │   ├── combat.h/cpp     # 공격 속도 + 회피
-│   │   ├── stamina.h/cpp    # 스태미나
-│   │   ├── skills.h/cpp     # 스킬 게이지
-│   │   └── hitbox.h/cpp     # 히트박스
-│   └── gui/
-│       └── hotkeys.h/cpp    # 단축키
-└── injector/
-    └── main.cpp             # 인젝터
-```
-
-## 주의사항
-
-- 게임 업데이트 시 오프셋이 변경될 수 있음
-- 안티치트에 탐지될 수 있음
-- 교육/연구 목적으로만 사용
+**⭐ Star this repo if it helped you!**
