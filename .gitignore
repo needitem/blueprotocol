@@ -1,0 +1,24 @@
+# Build directories
+build/
+
+# External dependencies
+external/
+
+# Visual Studio
+*.vcxproj.user
+.vs/
+*.suo
+*.user
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+
+# Object files
+*.obj
+*.o
+*.lib
+*.pdb
+*.ilk
+*.idb
