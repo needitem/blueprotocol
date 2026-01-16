@@ -1,0 +1,110 @@
+{
+  "GetWalkSpeed": {
+    "class": "ZMoveDataMgr",
+    "signature": "public static float GetWalkSpeed(ZEntity entity)"
+  },
+  "GetRunSpeed": {
+    "class": "ZMoveDataMgr",
+    "signature": "public static float GetRunSpeed(ZEntity entity)"
+  },
+  "GetDashSpeed": {
+    "class": "ZMoveDataMgr",
+    "signature": "public static float GetDashSpeed(ZEntity entity)"
+  },
+  "GetVerVelocity": {
+    "class": "ParkourJumpConfig",
+    "signature": "public float GetVerVelocity(int jumpStep)"
+  },
+  "GetSkillSpeed": {
+    "class": "ZBattleUtils",
+    "signature": "private static float getSkillSpeed(ZEntity entity, int skillId, EStageType stageType)"
+  },
+  "RushCanEnter": {
+    "class": "PlayerCtrlRush",
+    "signature": "public override ECheckEnterResult CanEnterFrom(EActorState fromState)"
+  },
+  "ConsumeEnergy": {
+    "class": "ZEnergyMgr",
+    "signature": "public void ConsumeEnergy(EMotionAbility ability"
+  },
+  "GetContinuedChangeVal": {
+    "class": "ZEnergyMgr",
+    "signature": "private float getContinuedChangeVal()"
+  },
+  "GetBattleResByKey": {
+    "class": "BattleResComp",
+    "signature": "internal int GetBattleResByKey(int key)"
+  },
+  "DoHitTest": {
+    "class": "ZHitMgr",
+    "signature": "private int doHitTest(ZEntity attacker, EDamageSource source"
+  },
+  "GetPlayerEntity": {
+    "class": "ZEntityMgr",
+    "signature": "public PlayerEnt get_PlayerEnt()"
+  },
+  "GetEntity": {
+    "class": "ZEntityMgr",
+    "signature": "public ZEntity GetEntity(long uuid)"
+  },
+  "GetVirtualPos": {
+    "class": "EntityAttrExtensions",
+    "signature": "public static Vector3 GetLocalAttrVirtualPos(ZEntity entity)"
+  },
+  "CheckValid": {
+    "class": "InteractionCheck",
+    "signature": "public EInteractionCheckResult CheckValid()"
+  },
+  "BeginInteraction": {
+    "class": "ZInteractionMgr",
+    "signature": "public void BeginInteraction(long uuid, int interactionCfgId"
+  },
+  "InteractionServer": {
+    "class": "ZInteractionMgr",
+    "signature": "private UniTask interactionServer(InteractionTemplate template"
+  },
+  "DoInteractionWithoutCheck": {
+    "class": "ZInteractionMgr",
+    "signature": "public void DoInteractionWithoutCheck(int interactionCfgId"
+  },
+  "BeginPlayerInteractionStage": {
+    "class": "ZInteractionMgr",
+    "signature": "public void BeginPlayerInteractionStage(InteractionTemplate template"
+  },
+  "CameraGetMain": {
+    "class": "Camera",
+    "signature": "public static Camera get_main()"
+  },
+  "GetViewMatrix": {
+    "class": "Camera",
+    "signature": "private void get_worldToCameraMatrix_Injected(out Matrix4x4 ret)"
+  },
+  "GetProjMatrix": {
+    "class": "Camera",
+    "signature": "private void get_projectionMatrix_Injected(out Matrix4x4 ret)"
+  },
+  "CastingFishingRod": {
+    "class": "PlayerFishingSystem",
+    "signature": "public void CastingFishingRod(int fishId, int waitMills)"
+  },
+  "ChangeFishingStage": {
+    "class": "PlayerFishingSystem",
+    "signature": "private void changeFishingStage(EPlayerFishingStage stage)"
+  },
+  "GetFishingInputPressed": {
+    "class": "EntityAttrExtensions",
+    "signature": "public static bool GetPlayerFishingInputPressed(ZEntity self)"
+  },
+  "UpdateFishMove": {
+    "class": "PlayerFishingFloatSystem",
+    "signature": "private void updateFishMove(float deltaTime)"
+  },
+  "OnFishingStageChange": {
+    "class": "PlayerFishingFloatSystem",
+    "signature": "private void onFishingStageChange(EPlayerFishingStage stage)"
+  },
+  "FishingSuccess": {
+    "class": "PlayerFishingSystem",
+    "signature": "public void FishingSuccess(int fishSize)"
+  }
+}
