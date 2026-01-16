@@ -60,17 +60,33 @@ namespace AutoFishing {
         SendInput(1, &input, sizeof(INPUT));
     }
 
-    // Helper to click at screen position (percentage based)
+    // Helper to click at game window position (percentage based)
     static void ClickAtPosition(float xPercent, float yPercent) {
-        int screenWidth = GetSystemMetrics(SM_CXSCREEN);
-        int screenHeight = GetSystemMetrics(SM_CYSCREEN);
+        // Find game window
+        HWND hwnd = FindWindowA(nullptr, "StarASIA");
+        if (!hwnd) {
+            hwnd = GetForegroundWindow();  // Fallback to foreground window
+        }
 
-        int x = static_cast<int>(screenWidth * xPercent);
-        int y = static_cast<int>(screenHeight * yPercent);
+        // Get window client area
+        RECT clientRect;
+        GetClientRect(hwnd, &clientRect);
+        int windowWidth = clientRect.right - clientRect.left;
+        int windowHeight = clientRect.bottom - clientRect.top;
+
+        // Calculate position within window
+        int localX = static_cast<int>(windowWidth * xPercent);
+        int localY = static_cast<int>(windowHeight * yPercent);
+
+        // Convert to screen coordinates
+        POINT screenPos = { localX, localY };
+        ClientToScreen(hwnd, &screenPos);
 
         // Convert to absolute coordinates (0-65535 range)
-        int absX = static_cast<int>((x * 65535.0f) / screenWidth);
-        int absY = static_cast<int>((y * 65535.0f) / screenHeight);
+        int screenWidth = GetSystemMetrics(SM_CXSCREEN);
+        int screenHeight = GetSystemMetrics(SM_CYSCREEN);
+        int absX = static_cast<int>((screenPos.x * 65535.0f) / screenWidth);
+        int absY = static_cast<int>((screenPos.y * 65535.0f) / screenHeight);
 
         INPUT input = { 0 };
         input.type = INPUT_MOUSE;

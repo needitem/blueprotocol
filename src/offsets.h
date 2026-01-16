@@ -64,11 +64,11 @@ namespace Offsets {
 
     // ============ Camera - UnityEngine.Camera ============
     // [CALL] void* Camera.get_main()
-    constexpr uintptr_t CameraGetMain = 0x64992A0;
+    constexpr uintptr_t CameraGetMain = 0x6491B60;
     // [CALL] void get_worldToCameraMatrix_Injected(void* camera, Matrix4x4* out)
-    constexpr uintptr_t GetViewMatrix = 0x649B480;
+    constexpr uintptr_t GetViewMatrix = 0x6493D40;
     // [CALL] void get_projectionMatrix_Injected(void* camera, Matrix4x4* out)
-    constexpr uintptr_t GetProjMatrix = 0x649B540;
+    constexpr uintptr_t GetProjMatrix = 0x6493E00;
 
     // ============ Fishing - PlayerFishingSystem ============
     // [HOOK] void CastingFishingRod(void*, int fishId, int waitMills, ...) - reduce waitMills
