@@ -208,9 +208,12 @@ class AutoUpdater:
                 ["cmake", "--build", ".", "--config", "Release", "--target", "StarASIA"],
                 cwd=str(self.build_dir),
                 capture_output=True,
-                text=True,
                 timeout=300
             )
+
+            # 바이트를 문자열로 디코딩 (인코딩 에러 무시)
+            stdout = result.stdout.decode('utf-8', errors='replace')
+            stderr = result.stderr.decode('utf-8', errors='replace')
 
             if result.returncode == 0:
                 print("[+] 빌드 성공!")
@@ -221,12 +224,12 @@ class AutoUpdater:
                 return True
             else:
                 print(f"[-] 빌드 실패 (코드: {result.returncode})")
-                if result.stdout:
+                if stdout:
                     print("STDOUT:")
-                    print(result.stdout[-2000:] if len(result.stdout) > 2000 else result.stdout)
-                if result.stderr:
+                    print(stdout[-2000:] if len(stdout) > 2000 else stdout)
+                if stderr:
                     print("STDERR:")
-                    print(result.stderr[-2000:] if len(result.stderr) > 2000 else result.stderr)
+                    print(stderr[-2000:] if len(stderr) > 2000 else stderr)
                 return False
 
         except FileNotFoundError:
