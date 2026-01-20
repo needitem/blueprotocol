@@ -81,6 +81,29 @@ cmake .. -A x64
 cmake --build . --config Release
 ```
 
+### Auto Update Tool
+
+After a game patch, use the auto updater to update offsets and rebuild automatically:
+
+```powershell
+cd tools
+python auto_update.py
+```
+
+**Options:**
+| Flag | Description |
+|------|-------------|
+| `-f`, `--force` | Force run even if game hasn't changed |
+| `-s`, `--skip-dump` | Skip Il2CppDumper (use existing dump.cs) |
+| `-n`, `--no-build` | Skip DLL build after updating offsets |
+
+**Workflow:**
+1. Detects GameAssembly.dll changes
+2. Runs Il2CppDumper
+3. Parses dump.cs and extracts offsets
+4. Updates offsets.h
+5. Builds DLL automatically
+
 ---
 
 ## Disclaimer

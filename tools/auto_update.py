@@ -20,6 +20,7 @@ class AutoUpdater:
         self.dll_dir = Path(__file__).parent.parent  # dll/
         self.base_dir = self.dll_dir.parent          # blueprotocol/
         self.tools_dir = self.dll_dir / "tools"      # dll/tools/
+        self.build_dir = self.dll_dir / "build"      # dll/build/
 
         # 설정 파일 로드
         self.paths = self._load_json(self.base_dir / "paths.json")
@@ -193,7 +194,52 @@ class AutoUpdater:
 
         return changes
 
-    def run(self, force: bool = False, skip_dump: bool = False):
+    def build_dll(self) -> bool:
+        """DLL 빌드 (cmake --build)"""
+        print(f"[*] DLL 빌드 중...")
+
+        if not self.build_dir.exists():
+            print(f"[-] 빌드 디렉토리 없음: {self.build_dir}")
+            print("    먼저 cmake로 프로젝트를 구성하세요.")
+            return False
+
+        try:
+            result = subprocess.run(
+                ["cmake", "--build", ".", "--config", "Release", "--target", "StarASIA"],
+                cwd=str(self.build_dir),
+                capture_output=True,
+                text=True,
+                timeout=300
+            )
+
+            if result.returncode == 0:
+                print("[+] 빌드 성공!")
+                # 빌드된 DLL 경로 출력
+                dll_path = self.build_dir / "bin" / "Release" / "StarASIA.dll"
+                if dll_path.exists():
+                    print(f"    DLL: {dll_path}")
+                return True
+            else:
+                print(f"[-] 빌드 실패 (코드: {result.returncode})")
+                if result.stdout:
+                    print("STDOUT:")
+                    print(result.stdout[-2000:] if len(result.stdout) > 2000 else result.stdout)
+                if result.stderr:
+                    print("STDERR:")
+                    print(result.stderr[-2000:] if len(result.stderr) > 2000 else result.stderr)
+                return False
+
+        except FileNotFoundError:
+            print("[-] cmake를 찾을 수 없음. PATH에 cmake가 있는지 확인하세요.")
+            return False
+        except subprocess.TimeoutExpired:
+            print("[-] 빌드 타임아웃 (5분 초과)")
+            return False
+        except Exception as e:
+            print(f"[-] 빌드 에러: {e}")
+            return False
+
+    def run(self, force: bool = False, skip_dump: bool = False, skip_build: bool = False):
         """메인 실행"""
         print("=" * 50)
         print("  Blue Protocol Auto Updater")
@@ -254,11 +300,33 @@ class AutoUpdater:
         self._save_hash(current_hash)
 
         print()
-        print("[+] 완료!")
-        print()
-        print("다음 단계:")
-        print("  1. dll/build 에서 DLL 재빌드")
-        print("  2. 게임에서 테스트")
+
+        # DLL 빌드
+        if not skip_build:
+            print()
+            build_success = self.build_dll()
+            print()
+
+            if build_success:
+                print("[+] 완료! DLL이 빌드되었습니다.")
+                print()
+                print("다음 단계:")
+                print("  1. 게임에서 테스트")
+            else:
+                print("[!] 오프셋 업데이트 완료, 빌드 실패")
+                print()
+                print("다음 단계:")
+                print("  1. 빌드 에러 수정")
+                print("  2. 수동으로 DLL 재빌드")
+                print("  3. 게임에서 테스트")
+        else:
+            print("[*] 빌드 스킵")
+            print()
+            print("[+] 완료!")
+            print()
+            print("다음 단계:")
+            print("  1. dll/build 에서 DLL 재빌드")
+            print("  2. 게임에서 테스트")
 
 
 def main():
@@ -269,12 +337,14 @@ def main():
                         help='변경 여부와 관계없이 강제 실행')
     parser.add_argument('--skip-dump', '-s', action='store_true',
                         help='Il2CppDumper 실행 건너뛰기 (기존 dump.cs 사용)')
+    parser.add_argument('--no-build', '-n', action='store_true',
+                        help='DLL 빌드 건너뛰기')
 
     args = parser.parse_args()
 
     try:
         updater = AutoUpdater()
-        updater.run(force=args.force, skip_dump=args.skip_dump)
+        updater.run(force=args.force, skip_dump=args.skip_dump, skip_build=args.no_build)
     except FileNotFoundError as e:
         print(f"[-] 파일 없음: {e}")
         sys.exit(1)
