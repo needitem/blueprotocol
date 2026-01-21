@@ -46,6 +46,7 @@ namespace Globals {
     inline std::atomic<float> atkSpeedMultiplier{ 1.0f };
     inline std::atomic<float> skillAtkMultiplier{ 1.0f };
     inline std::atomic<bool> infiniteDodge{ false };
+    inline std::atomic<bool> godMode{ false };  // Block SyncUserBeHitInfo
 
     // Stamina
     inline std::atomic<bool> infiniteStamina{ false };

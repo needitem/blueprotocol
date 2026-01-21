@@ -43,6 +43,10 @@ namespace Offsets {
     // [HOOK] void DoHitTest(HitData*, ...) - modify HitData for range expand
     constexpr uintptr_t DoHitTest = 0x4AE6140;
 
+    // ============ Damage - Block Hit Sync ============
+    // [HOOK] void SyncUserBeHitInfo(void*, void* hitInfos) - block to prevent damage
+    constexpr uintptr_t SyncUserBeHitInfo = 0x5191360;
+
     // ============ Entity - ZEntityMgr ============
     // [HOOK] void* GetPlayerEntity(void* entityMgr) - capture player & entityMgr
     // Note: Hooked by ESP, shared via Globals::capturedPlayerEntity/capturedEntityMgr

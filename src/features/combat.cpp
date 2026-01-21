@@ -7,10 +7,12 @@ namespace Combat {
     // Function types
     using GetSkillSpeedFn = float(__fastcall*)(void* entity, int skillId, int stageType);
     using RushCanEnterFn = int(__fastcall*)(void* thisPtr, int fromState);
+    using SyncUserBeHitInfoFn = void(__fastcall*)(void* thisPtr, void* hitInfos);
 
     // Original functions
     static GetSkillSpeedFn oGetSkillSpeed = nullptr;
     static RushCanEnterFn oRushCanEnter = nullptr;
+    static SyncUserBeHitInfoFn oSyncUserBeHitInfo = nullptr;
 
     // Hooked functions
     static float __fastcall hkGetSkillSpeed(void* entity, int skillId, int stageType) {
@@ -39,6 +41,14 @@ namespace Combat {
         return oRushCanEnter(thisPtr, fromState);
     }
 
+    static void __fastcall hkSyncUserBeHitInfo(void* thisPtr, void* hitInfos) {
+        if (Globals::godMode.load()) {
+            // Block damage sync - do nothing
+            return;
+        }
+        oSyncUserBeHitInfo(thisPtr, hitInfos);
+    }
+
     bool Initialize(uintptr_t base) {
         bool success = true;
 
@@ -56,6 +66,13 @@ namespace Combat {
             reinterpret_cast<void**>(&oRushCanEnter)
         );
 
+        // God mode (block damage sync)
+        success &= HookManager::CreateHook(
+            base + Offsets::SyncUserBeHitInfo,
+            reinterpret_cast<void*>(&hkSyncUserBeHitInfo),
+            reinterpret_cast<void**>(&oSyncUserBeHitInfo)
+        );
+
         return success;
     }
 
@@ -65,5 +82,6 @@ namespace Combat {
 
         HookManager::RemoveHook(base + Offsets::GetSkillSpeed);
         HookManager::RemoveHook(base + Offsets::RushCanEnter);
+        HookManager::RemoveHook(base + Offsets::SyncUserBeHitInfo);
     }
 }

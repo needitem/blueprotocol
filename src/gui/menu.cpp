@@ -153,6 +153,11 @@ namespace Menu {
                         Globals::skillGaugeBypass.store(gauge);
                     }
 
+                    bool godMode = Globals::godMode.load();
+                    if (ImGui::Checkbox("God Mode", &godMode)) {
+                        Globals::godMode.store(godMode);
+                    }
+
                     ImGui::Separator();
 
                     bool hitRange = Globals::hitRangeEnabled.load();
@@ -176,7 +181,7 @@ namespace Menu {
 
                     if (enemyHit) {
                         float enemyMul = Globals::enemyHitMultiplier.load();
-                        if (ImGui::SliderFloat("Enemy Hit Multiplier", &enemyMul, 0.01f, 1.0f, "%.2fx")) {
+                        if (ImGui::SliderFloat("Enemy Hit Multiplier", &enemyMul, 0.0f, 1.0f, "%.2fx")) {
                             Globals::enemyHitMultiplier.store(enemyMul);
                         }
                     }

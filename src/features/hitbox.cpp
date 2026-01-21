@@ -40,6 +40,7 @@ namespace Hitbox {
     struct HitContext {
         void* hitData;
         float origP1, origP2, origP3;
+        float origYMin, origYMax;
         bool modified;
     };
     static thread_local HitContext g_context = {};
@@ -129,6 +130,8 @@ namespace Hitbox {
                 g_context.origP1 = ReadFloat(hitData, Offsets::HitData::P1);
                 g_context.origP2 = ReadFloat(hitData, Offsets::HitData::P2);
                 g_context.origP3 = ReadFloat(hitData, Offsets::HitData::P3);
+                g_context.origYMin = ReadFloat(hitData, Offsets::HitData::YMin);
+                g_context.origYMax = ReadFloat(hitData, Offsets::HitData::YMax);
                 g_context.modified = true;
 
                 // Apply multiplier
@@ -138,6 +141,10 @@ namespace Hitbox {
                     WriteFloat(hitData, Offsets::HitData::P2, g_context.origP2 * multiplier);
                 if (g_context.origP3 > 0)
                     WriteFloat(hitData, Offsets::HitData::P3, g_context.origP3 * multiplier);
+
+                // Apply multiplier to Y range
+                WriteFloat(hitData, Offsets::HitData::YMin, g_context.origYMin * multiplier);
+                WriteFloat(hitData, Offsets::HitData::YMax, g_context.origYMax * multiplier);
             }
         }
 
@@ -151,6 +158,8 @@ namespace Hitbox {
             WriteFloat(g_context.hitData, Offsets::HitData::P1, g_context.origP1);
             WriteFloat(g_context.hitData, Offsets::HitData::P2, g_context.origP2);
             WriteFloat(g_context.hitData, Offsets::HitData::P3, g_context.origP3);
+            WriteFloat(g_context.hitData, Offsets::HitData::YMin, g_context.origYMin);
+            WriteFloat(g_context.hitData, Offsets::HitData::YMax, g_context.origYMax);
             g_context.hitData = nullptr;
             g_context.modified = false;
         }
